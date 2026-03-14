@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Digital Twin Dashboard 2026</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f9; text-align: center; padding: 40px; }
+    .card { display: inline-block; background: white; padding: 20px; margin: 20px; border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 250px; }
+    .status-good { color: green; font-weight: bold; }
+    .status-alert { color: red; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>🌡️ Digital Twin Dashboard 2026</h1>
+  <div class="card">
+    <p>Temperature: <span id="temperature">--</span></p>
+    <p>Humidity: <span id="humidity">--</span></p>
+    <p>Status: <span id="status">--</span></p>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database.js"></script>
+
+  <script>
+   const firebaseConfig = {
+  apiKey: "AIzaSyBbNxB_LQNSF22qqRk42zA6QxZbEhOFdJ8",
+  authDomain: "digital-twin-firebase-2026.firebaseapp.com",
+  projectId: "digital-twin-firebase-2026",
+  storageBucket: "digital-twin-firebase-2026.firebasestorage.app",
+  messagingSenderId: "853297532268",
+  appId: "1:853297532268:web:79e1ec3bc0ec68aa9b3749",
+  measurementId: "G-4BNB8NR6D2"
+};
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+    const sensorRef = db.ref("sensor");
+
+    sensorRef.on("value", (snapshot) => {
+      const data = snapshot.val();
+      document.getElementById("temperature").innerText = data.temperature + " °C";
+      document.getElementById("humidity").innerText = data.humidity + " %";
+
+      if (data.temperature > 80) {
+        document.getElementById("status").innerText = "ALERT!";
+        document.getElementById("status").className = "status-alert";
+      } else {
+        document.getElementById("status").innerText = "GOOD";
+        document.getElementById("status").className = "status-good";
+      }
+    });
+  </script>
+</body>
+</html>
